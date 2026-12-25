@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>حساب التاجر</title>
+<style>
+:root{--green:#123b32;--green2:#1d6b55;--bg:#f3f6f4;--card:#fff;--muted:#68756f;--line:#e1e8e3;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial;color:#17231e}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:white;padding:22px 16px 26px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#d5e9df;font-size:13px}
+main{max-width:900px;margin:auto;padding:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px;padding-bottom:3px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;white-space:nowrap;color:var(--green);font-weight:700}
+.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.card,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 8px #123b3208}
+.card small{color:var(--muted)}.card strong{display:block;font-size:21px;margin-top:5px;color:var(--green);overflow-wrap:anywhere}
+h2{font-size:18px;margin:12px 0}.box{margin-bottom:12px}
+label{display:block;font-size:13px;color:#43534b;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d6e0d9;border-radius:10px;background:#fff;font:inherit;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+button.primary{width:100%;padding:13px;border:0;border-radius:11px;background:var(--green);color:#fff;font:inherit;font-weight:700;margin-top:12px}
+button.secondary{border:1px solid var(--line);background:#f7faf8;color:var(--green);padding:8px 10px;border-radius:9px;font:inherit}
+button.danger{border:1px solid #f1d1ce;background:#fff7f6;color:var(--red);padding:8px 10px;border-radius:9px;font:inherit}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:8px;align-items:start}.item b{font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.notice{background:#fff8e7;border:1px solid #f0dfb6;color:#72551b;border-radius:12px;padding:10px;font-size:12px;line-height:1.7;margin-bottom:12px}
+.positive{color:#14734e!important}.negative{color:var(--red)!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><h1>حساب التاجر</h1><p>إدارة الأصناف والتكاليف والمبيعات والأرباح · الريال اليمني</p></header>
+<main>
+<div class="tabs">
+<button class="active" data-tab="home">الرئيسية</button>
+<button data-tab="products">الأصناف</button>
+<button data-tab="sales">تسجيل بيع</button>
+<button data-tab="reports">التقارير</button>
+</div>
+
+<section id="home" class="panel active">
+<div class="cards">
+<div class="card"><small>قيمة المخزون بالتكلفة</small><strong id="stockValue">0</strong></div>
+<div class="card"><small>إجمالي المبيعات</small><strong id="salesTotal">0</strong></div>
+<div class="card"><small>الربح الفعلي</small><strong id="actualProfit" class="positive">0</strong></div>
+<div class="card"><small>عدد الأصناف</small><strong id="productCount">0</strong></div>
+</div>
+<div class="box"><h2>ملخص المخزون</h2><div id="homeList" class="empty">لا توجد أصناف بعد. أضف أول صنف من قسم الأصناف.</div></div>
+<div class="notice">تُحفظ بياناتك محلياً داخل هذا المتصفح على هاتفك. لا تمسح بيانات المتصفح أو التطبيق قبل أخذ نسخة احتياطية.</div>
+</section>
+
+<section id="products" class="panel">
+<div class="box">
+<h2>إضافة صنف جديد</h2>
+<form id="productForm">
+<label>اسم الصنف</label><input id="pname" required placeholder="مثال: أرز بسمتي">
+<div class="grid three">
+<div><label>الكمية</label><input id="pqty" type="number" min="0" step="0.01" required placeholder="10"></div>
+<div><label>سعر شراء الوحدة</label><input id="pcost" type="number" min="0" step="0.01" required placeholder="15000"></div>
+<div><label>سعر بيع الوحدة</label><input id="pprice" type="number" min="0" step="0.01" required placeholder="18000"></div>
+</div>
+<div class="grid">
+<div><label>مصاريف إضافية إجمالية للصنف</label><input id="pextra" type="number" min="0" step="0.01" value="0"></div>
+<div><label>ملاحظة (اختياري)</label><input id="pnote" placeholder="المورد أو تفاصيل الصنف"></div>
+</div>
+<button class="primary" type="submit">حفظ الصنف</button>
+</form>
+</div>
+<div class="box"><h2>قائمة الأصناف</h2><div id="productList" class="empty">لا توجد أصناف مسجلة.</div></div>
+</section>
+
+<section id="sales" class="panel">
+<div class="box">
+<h2>تسجيل عملية بيع</h2>
+<form id="saleForm">
+<label>اختر الصنف</label><select id="saleProduct" required><option value="">اختر صنفاً</option></select>
+<div class="grid">
+<div><label>الكمية المباعة</label><input id="saleQty" type="number" min="0.01" step="0.01" required placeholder="1"></div>
+<div><label>سعر بيع الوحدة (يمكن تغييره)</label><input id="salePrice" type="number" min="0" step="0.01" required placeholder="18000"></div>
+</div>
+<button class="primary" type="submit">تسجيل البيع وخصم المخزون</button>
+</form>
+</div>
+<div class="box"><h2>سجل المبيعات</h2><div id="saleList" class="empty">لا توجد مبيعات مسجلة.</div></div>
+</section>
+
+<section id="reports" class="panel">
+<div class="cards">
+<div class="card"><small>إجمالي تكلفة البضاعة المباعة</small><strong id="costSold">0</strong></div>
+<div class="card"><small>إجمالي الربح الفعلي</small><strong id="reportProfit" class="positive">0</strong></div>
+<div class="card"><small>قيمة المخزون بسعر البيع</small><strong id="stockRetail">0</strong></div>
+<div class="card"><small>الربح المتوقع للمخزون</small><strong id="expectedProfit">0</strong></div>
+</div>
+<div class="box"><h2>ملخص الأصناف</h2><div id="reportList" class="empty">لا توجد بيانات.</div></div>
+<div class="box">
+<h2>نسخ احتياطي</h2>
+<p class="muted">صدّر نسخة من بياناتك للاحتفاظ بها أو استعادتها لاحقاً على هذا الجهاز.</p>
+<button class="primary" id="exportBtn">تنزيل نسخة احتياطية</button>
+<label>استعادة نسخة محفوظة</label><input type="file" id="importFile" accept="application/json">
+<button class="danger" id="clearBtn" style="margin-top:12px">حذف جميع البيانات</button>
+</div>
+</section>
+<footer>حساب التاجر · نسخة أولية تعمل دون اتصال بعد فتحها وحفظها على الجهاز</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('ar-YE',{maximumFractionDigits:2}).format(Number(n)||0)+' ر.ي';
+let data={products:[],sales:[]};
+try{data=JSON.parse(localStorage.getItem('merchantAppData')||'{"products":[],"sales":[]}')}catch(e){}
+function save(){localStorage.setItem('merchantAppData',JSON.stringify(data));render()}
+function unitCost(p){return (+p.cost)+((+p.extra)/Math.max(+p.qty,1e-9))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()}));
+$('productForm').addEventListener('submit',e=>{e.preventDefault();let qty=+$('pqty').value,cost=+$('pcost').value,price=+$('pprice').value,extra=+$('pextra').value;if(qty<=0||cost<0||price<0||extra<0)return alert('تحقق من الكمية والأسعار.');data.products.push({id:Date.now()+Math.random(),name:$('pname').value.trim(),qty,initialQty:qty,cost,price,extra,note:$('pnote').value.trim()});e.target.reset();$('pextra').value=0;save();alert('تم حفظ الصنف.')});
+$('saleProduct').addEventListener('change',()=>{let p=data.products.find(x=>String(x.id)===$('saleProduct').value);$('salePrice').value=p?p.price:''});
+$('saleForm').addEventListener('submit',e=>{e.preventDefault();let p=data.products.find(x=>String(x.id)===$('saleProduct').value),qty=+$('saleQty').value,price=+$('salePrice').value;if(!p)return alert('اختر صنفاً.');if(qty<=0||price<0)return alert('أدخل كمية وسعراً صحيحين.');if(qty>p.qty)return alert('الكمية المطلوبة أكبر من المخزون المتاح ('+p.qty+').');let cost=unitCost(p);data.sales.unshift({id:Date.now()+Math.random(),productId:p.id,name:p.name,qty,price,unitCost:cost,total:qty*price,costTotal:qty*cost,profit:qty*(price-cost),date:new Date().toLocaleString('ar-YE')});p.qty=+(p.qty-qty).toFixed(4);e.target.reset();save();alert('تم تسجيل البيع وتحديث المخزون.')});
+function removeProduct(id){if(data.sales.some(s=>s.productId===id))return alert('لا يمكن حذف صنف له مبيعات مسجلة. يمكنك إبقاؤه في السجل.');if(confirm('هل تريد حذف هذا الصنف؟')){data.products=data.products.filter(p=>p.id!==id);save()}}
+function deleteSale(id){if(!confirm('حذف عملية البيع وإرجاع كميتها إلى المخزون؟'))return;let s=data.sales.find(x=>x.id===id),p=data.products.find(x=>x.id===s.productId);if(p)p.qty=+(p.qty+s.qty).toFixed(4);data.sales=data.sales.filter(x=>x.id!==id);save()}
+function render(){
+let stockCost=data.products.reduce((a,p)=>a+p.qty*unitCost(p),0),sales=data.sales.reduce((a,s)=>a+s.total,0),profit=data.sales.reduce((a,s)=>a+s.profit,0),costSold=data.sales.reduce((a,s)=>a+s.costTotal,0),retail=data.products.reduce((a,p)=>a+p.qty*p.price,0),expected=data.products.reduce((a,p)=>a+p.qty*(p.price-unitCost(p)),0);
+$('stockValue').textContent=fmt(stockCost);$('salesTotal').textContent=fmt(sales);$('actualProfit').textContent=fmt(profit);$('productCount').textContent=data.products.length;
+$('costSold').textContent=fmt(costSold);$('reportProfit').textContent=fmt(profit);$('stockRetail').textContent=fmt(retail);$('expectedProfit').textContent=fmt(expected);
+$('homeList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><div class="itemtop"><b>${esc(p.name)}</b><b>${p.qty} متبقي</b></div><div class="muted">تكلفة الوحدة بعد المصاريف: ${fmt(unitCost(p))} · سعر البيع: ${fmt(p.price)}</div></div>`).join(''):'لا توجد أصناف بعد. أضف أول صنف من قسم الأصناف.';
+$('productList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><div class="itemtop"><b>${esc(p.name)}</b><b>${p.qty} وحدة</b></div><div class="muted">شراء الوحدة: ${fmt(p.cost)} · تكلفة الوحدة بعد المصاريف: ${fmt(unitCost(p))}<br>بيع الوحدة: ${fmt(p.price)} · التكلفة الإجمالية للكمية المتبقية: ${fmt(p.qty*unitCost(p))}<br>الربح المتوقع للكمية المتبقية: ${fmt(p.qty*(p.price-unitCost(p)))} ${p.note?'· '+esc(p.note):''}</div><div class="actions"><button class="danger" onclick="removeProduct(${p.id})">حذف الصنف</button></div></div>`).join(''):'لا توجد أصناف مسجلة.';
+$('saleProduct').innerHTML='<option value="">اختر صنفاً</option>'+data.products.filter(p=>p.qty>0).map(p=>`<option value="${p.id}">${esc(p.name)} — المتاح ${p.qty}</option>`).join('');
+$('saleList').innerHTML=data.sales.length?data.sales.map(s=>`<div class="item"><div class="itemtop"><b>${esc(s.name)} × ${s.qty}</b><b>${fmt(s.total)}</b></div><div class="muted">${esc(s.date)}<br>تكلفة البضاعة: ${fmt(s.costTotal)} · الربح: <b class="${s.profit>=0?'positive':'negative'}">${fmt(s.profit)}</b></div><div class="actions"><button class="danger" onclick="deleteSale(${s.id})">حذف البيع وإرجاع المخزون</button></div></div>`).join(''):'لا توجد مبيعات مسجلة.';
+$('reportList').innerHTML=data.products.length?data.products.map(p=>`<div class="item"><b>${esc(p.name)}</b><div class="muted">المخزون: ${p.qty} · رأس المال المتبقي: ${fmt(p.qty*unitCost(p))} · الربح المتوقع: ${fmt(p.qty*(p.price-unitCost(p)))}</div></div>`).join(''):'لا توجد بيانات.';
+}
+$('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hisab-al-tajer-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.products)||!Array.isArray(d.sales))throw Error();if(confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟')){data=d;save();alert('تمت استعادة النسخة.')}}catch(err){alert('ملف النسخة الاحتياطية غير صالح.')}e.target.value=''});
+$('clearBtn').addEventListener('click',()=>{if(confirm('تحذير: سيتم حذف جميع الأصناف والمبيعات نهائياً من هذا المتصفح. هل أنت متأكد؟')){data={products:[],sales:[]};save()}});
+render();
+</script>
+</body></html>
